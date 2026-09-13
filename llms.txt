@@ -1,5 +1,8 @@
 # Nishant Singh — AI Engineer
 
+> Canonical profile: https://nishantsingh45.github.io/
+> Last updated: 2026-09-13
+
 > AI Engineer with 2+ years building production AI agents, RAG pipelines, voice bots, and scalable backend systems. Founding engineer at AeroChat. Author of Wisp — an open-source offline dictation tool written in Rust.
 
 ## About
