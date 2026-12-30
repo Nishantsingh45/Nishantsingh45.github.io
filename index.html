@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nishant Singh — AI Engineer</title>
-<meta name="description" content="Nishant Singh is an AI Engineer with 3+ years building production AI agents, RAG pipelines, voice bots, and scalable backend systems. Founding engineer at AeroChat, author of Wisp (open-source offline Rust/Whisper dictation tool). Expert in LLMs, MCP, multi-agent systems, PGVector, LangChain, FastAPI.">
+<meta name="description" content="Nishant Singh is an AI Engineer with 3+ years building production AI agents, RAG pipelines, voice bots, and scalable backend systems. Founding engineer at AeroChat, author of Wisp (open-source offline voice typing for Windows, in Rust). Expert in LLMs, MCP, multi-agent systems, PGVector, LangChain, FastAPI.">
 <meta name="keywords" content="AI Engineer, LLM, RAG, MCP, Model Context Protocol, AI Agents, Voice Agents, LangChain, LangGraph, PGVector, FastAPI, Python, Rust, Whisper, Nishant Singh">
 <meta name="author" content="Nishant Singh">
 <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nishant Singh — AI Engineer">
-<meta property="og:description" content="AI Engineer specialising in production AI agents, RAG pipelines, MCP, and voice bots. Founding engineer at AeroChat. Author of Wisp — open-source offline Rust/Whisper dictation tool.">
+<meta property="og:description" content="AI Engineer specialising in production AI agents, RAG pipelines, MCP, and voice bots. Founding engineer at AeroChat. Author of Wisp — open-source offline voice typing for Windows, in Rust.">
 <meta property="og:url" content="https://nishantsingh45.github.io">
 <meta property="og:site_name" content="Nishant Singh — AI Engineer">
 <meta property="og:image" content="https://nishantsingh45.github.io/assets/img/nishant-singh.jpg">
@@ -979,18 +979,16 @@
         <h3 class="project-name">Wisp</h3>
         <div class="project-sub">Offline AI Dictation Tool</div>
         <p class="project-desc">
-          Native-Rust push-to-talk dictation for Windows powered by <strong>Whisper.cpp</strong>. Fully offline — no cloud, no API key, no GPU required. CPU, Vulkan, and CUDA backends supported on any Windows 10/11 machine.
+          Native-Rust voice typing for Windows that shows your words <strong>while you speak</strong>. Fully offline — no cloud, no API key, no GPU required. English and Hindi included.
         </p>
         <p class="project-desc">
-          Built because every existing option was either cloud-dependent or bloated. Ended up orders of magnitude leaner than the Electron alternatives.
+          Built because every existing option was either cloud-dependent or bloated. Version 0.2 replaced Whisper with the much smaller TinyASR engine: text in about half a second, and under 3 MB of memory when idle.
         </p>
         <div class="project-stack">
           <span class="stack-tag">Rust</span>
-          <span class="stack-tag">whisper.cpp</span>
-          <span class="stack-tag">Vulkan</span>
-          <span class="stack-tag">CUDA</span>
-          <span class="stack-tag">WebRTC VAD</span>
-          <span class="stack-tag">WASAPI</span>
+          <span class="stack-tag">TinyASR</span>
+          <span class="stack-tag">Silero VAD</span>
+          <span class="stack-tag">Win32</span>
           <span class="stack-tag">GitHub Actions</span>
         </div>
         <span class="project-link">view on github →</span>
@@ -1004,31 +1002,31 @@
             <span class="terminal-title">wisp — benchmarks</span>
           </div>
           <div class="terminal-body">
-            <div><span class="t-comment"># vs Electron alternatives</span></div>
+            <div><span class="t-comment"># v0.2 vs v0.1 (Whisper)</span></div>
             <div>&nbsp;</div>
             <div>
-              <span class="t-key">disk_size</span>
-              <span class="t-comment"> ···· </span>
-              <span class="t-num">240 MB</span>
-              <span class="t-comment"> vs ~900 MB</span>
+              <span class="t-key">download</span>
+              <span class="t-comment"> ·· </span>
+              <span class="t-num">68 MB</span>
+              <span class="t-comment"> vs 199 MB</span>
             </div>
             <div>
-              <span class="t-key">cold_start_ram</span>
-              <span class="t-comment"> · </span>
-              <span class="t-num">11 MB</span>
-              <span class="t-comment"> vs ~300 MB</span>
+              <span class="t-key">peak_ram</span>
+              <span class="t-comment"> ·· </span>
+              <span class="t-num">~125 MB</span>
+              <span class="t-comment"> vs ~690 MB</span>
             </div>
             <div>
               <span class="t-key">idle_ram</span>
-              <span class="t-comment"> ····· </span>
-              <span class="t-num">~44 MB</span>
-              <span class="t-comment"> (evicted)</span>
+              <span class="t-comment"> ·· </span>
+              <span class="t-num">&lt;3 MB</span>
+              <span class="t-comment"> vs ~50 MB</span>
             </div>
             <div>
               <span class="t-key">latency</span>
-              <span class="t-comment"> ······ </span>
-              <span class="t-num">~2.9 s</span>
-              <span class="t-comment"> Vulkan</span>
+              <span class="t-comment"> ··· </span>
+              <span class="t-num">0.4–0.8 s</span>
+              <span class="t-comment"> vs 2.5–5 s</span>
             </div>
             <div>&nbsp;</div>
             <div>
@@ -1036,7 +1034,7 @@
               <span class="t-cmd"> pipeline</span>
             </div>
             <div>
-              <span class="t-comment"># WASAPI → VAD → Whisper → clipboard</span>
+              <span class="t-comment"># mic → VAD → TinyASR → paste</span>
             </div>
             <div>&nbsp;</div>
             <div><span class="t-cursor"></span></div>
@@ -1044,19 +1042,19 @@
         </div>
         <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px;">
           <div class="stat-row">
-            <span class="stat-label">DISK SIZE</span>
-            <div class="stat-bar"><div class="stat-bar-fill" style="width:27%; animation-delay:0.2s"></div></div>
-            <span class="stat-val">–73%</span>
+            <span class="stat-label">DOWNLOAD</span>
+            <div class="stat-bar"><div class="stat-bar-fill" style="width:34%; animation-delay:0.2s"></div></div>
+            <span class="stat-val">–66%</span>
           </div>
           <div class="stat-row">
-            <span class="stat-label">COLD RAM</span>
-            <div class="stat-bar"><div class="stat-bar-fill" style="width:4%; animation-delay:0.4s"></div></div>
-            <span class="stat-val">–95%</span>
+            <span class="stat-label">PEAK RAM</span>
+            <div class="stat-bar"><div class="stat-bar-fill" style="width:18%; animation-delay:0.4s"></div></div>
+            <span class="stat-val">–82%</span>
           </div>
           <div class="stat-row">
             <span class="stat-label">IDLE RAM</span>
-            <div class="stat-bar"><div class="stat-bar-fill" style="width:7%; animation-delay:0.6s"></div></div>
-            <span class="stat-val">–93%</span>
+            <div class="stat-bar"><div class="stat-bar-fill" style="width:6%; animation-delay:0.6s"></div></div>
+            <span class="stat-val">–94%</span>
           </div>
         </div>
       </div>
@@ -1211,7 +1209,7 @@
     </article>
     <article class="faq-item">
       <h3>What open-source project has Nishant Singh built?</h3>
-      <p>He created Wisp, an open-source, offline Windows dictation tool built in Rust with Whisper.cpp. It supports local CPU, Vulkan, and CUDA inference without a cloud dependency.</p>
+      <p>He created Wisp, an open-source, offline voice typing tool for Windows built in Rust with TinyASR. It shows text while you speak, runs on the CPU, and needs no cloud service or GPU.</p>
     </article>
   </div>
 </section>

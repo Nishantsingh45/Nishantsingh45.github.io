@@ -9,7 +9,7 @@
 
 Nishant Singh is an AI Engineer based in India. He joined AeroChat as a founding engineer and currently leads the tech team. He specialises in LLM integration, multi-agent orchestration, MCP (Model Context Protocol), vector databases, and real-time backend systems.
 
-Outside of work he builds open-source tools — most notably Wisp, a fully offline Windows dictation tool powered by Rust and Whisper.cpp with no cloud dependency.
+Outside of work he builds open-source tools — most notably Wisp, a fully offline voice typing tool for Windows built in Rust with TinyASR, with no cloud dependency.
 
 ## Core Expertise
 
@@ -39,8 +39,8 @@ IoT monitoring pipelines, ML-based predictive maintenance.
 
 ### Wisp — Offline AI Dictation Tool
 https://github.com/Nishantsingh45/wisp
-Rust · Whisper.cpp · Vulkan/CUDA · WebRTC VAD · MIT License
-Native-Rust push-to-talk dictation for Windows. Fully offline. ~70% smaller disk, ~95% lower cold-start RAM vs Electron alternatives. Idle RAM ~44 MB after model eviction. Latency ~2.9s on Intel Core Ultra 5 + Vulkan.
+Rust · TinyASR · Silero VAD · Win32 · MIT License
+Native-Rust voice typing for Windows with live text while you speak. Fully offline, CPU only. Supports English, Hindi, Marathi, Urdu, Russian and Ukrainian. 68 MB download, under 3 MB of memory when idle, text 0.4 to 0.8 s after release (4 to 15 s of English, Intel Core 5 210H). Version 0.1 used Whisper.cpp.
 
 ### Namecard Bot — Business Card Scanner via WhatsApp
 https://github.com/Nishantsingh45/Namecard_bot

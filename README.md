@@ -17,10 +17,11 @@ I work on multi-agent workflows, retrieval-augmented generation, MCP-based tool 
 
 ### Wisp — Offline AI Dictation Tool
 
-Open-source Windows dictation tool built in Rust and powered by Whisper.cpp.
+Open-source voice typing for Windows, built in Rust with TinyASR.
 
 - Fully offline speech-to-text
-- CPU, Vulkan, and CUDA support
+- Live text while you speak, on the CPU
+- English and Hindi included
 - No cloud API or subscription required
 - Lightweight native application
 
